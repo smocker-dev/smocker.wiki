@@ -75,3 +75,12 @@ response:
 The response is returned as is when the request matches. Note that [YAML allows multi-line strings](https://stackoverflow.com/a/3790497), which is very useful for writing JSON bodies.
 
 # Format of the `dynamic_response`
+
+Dynamic responses are a way to generate a response depending on data from the request. This is a powerful feature when used with the request matchers. Dynamic responses can be generated in two different ways:
+
+- [Go templates](https://golang.org/pkg/text/template/)
+- [Lua](https://devhints.io/lua) scripts
+
+## Dynamic responses using Go templates
+
+## Dynamic responses using Lua scripts
