@@ -54,6 +54,8 @@ request:
     value: /foo/.*
 ```
 
+The list of the available matchers is available [Matchers page](https://github.com/Thiht/smocker/wiki/Matchers).
+
 # Format of the `response`
 
 # Format of the `dynamic_response`
