@@ -25,7 +25,7 @@ The request has the following format:
 
 ```yaml
 request:
-  method: GET    # optional string, defaults to "GET"
+  method: GET    # optional string (HTTP verb), defaults to "GET"
   path: /foo/bar # mandatory
   query_params:  # optional map of string lists
     limit: [10]
@@ -57,5 +57,21 @@ request:
 The list of the available matchers is available [Matchers page](https://github.com/Thiht/smocker/wiki/Matchers).
 
 # Format of the `response`
+
+The response has the following format:
+
+```yaml
+response:
+  status: 200 # optional number (HTTP status code), defaults to 200
+  delay: 10s  # optional duration (https://golang.org/pkg/time/#ParseDuration), defaults to 0
+  headers:    # optional map of string lists
+    Content-Type: [application/json]
+  body: >     # optional string
+    {
+      "data": ["foo", "bar"]
+    }
+```
+
+The response is returned as is when the request matches. Note that [YAML allows multi-line strings](https://stackoverflow.com/a/3790497), which is very useful for writing JSON bodies.
 
 # Format of the `dynamic_response`
