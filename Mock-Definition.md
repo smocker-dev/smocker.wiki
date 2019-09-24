@@ -21,6 +21,29 @@ A mock always has one of the two following formats:
 
 # Format of the `request`
 
+The request has the following format:
+
+```yaml
+request:
+  method: GET    # optional string, defaults to "GET"
+  path: /foo/bar # mandatory
+  query_params:  # optional map of string lists
+    limit: [10]
+    offset: [0]
+    filter: [foo, bar]
+  headers:       # optional map of string lists
+    Content-Type: [application/json]
+  body: null     # optional string
+```
+
+The above request will match the following request:
+
+```sh
+curl -XGET \
+  --header 'Content-Type: application/json' \
+  localhost:8080/foo/bar?limit=10&offset=0&filter=foo&filter=bar
+```
+
 # Format of the `response`
 
 # Format of the `dynamic_response`
