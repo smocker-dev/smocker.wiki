@@ -41,7 +41,7 @@ The above request will match the following request:
 ```sh
 curl -XGET \
   --header 'Content-Type: application/json' \
-  localhost:8080/foo/bar?limit=10&offset=0&filter=foo&filter=bar
+  'localhost:8080/foo/bar?limit=10&offset=0&filter=foo&filter=bar'
 ```
 
 Each of the fields of the request can also be defined as a matcher, in order to do dynamic matching. For example, the following request will match all the `GET` requests on the subroutes of `/foo` (`/foo/bar`, `/foo/baz`, ...):
