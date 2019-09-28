@@ -133,6 +133,10 @@ Note that the `script` is a string which must be written in YAML.
 
 A dynamic response using Lua must generate a [Lua table](https://devhints.io/lua#lookups) representing a `response` object. In Lua scripts, the [`request`](https://godoc.org/github.com/Thiht/smocker/types#Request) variable is available, containing the values of the current request. The [`math`](http://lua-users.org/wiki/MathLibraryTutorial), [`string`](http://lua-users.org/wiki/StringLibraryTutorial), and [`table`](http://lua-users.org/wiki/TableLibraryTutorial) libraries are available.
 
+Tips:
+- In associative tables, keys containing a `-` (such as `Content-Type`) must be wrapped: `{ ["Content-Type"] = ... }`
+- You can write multi-line strings (for the `body` for instance) using double square braces instead of quotes: `[[ ... ]]`
+
 # Format of the `context`
 
 The `context` is optional in a mock. It has the following format:
