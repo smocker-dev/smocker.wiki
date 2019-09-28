@@ -1,10 +1,13 @@
-A mock always has one of the two following formats:
+A mock has one of the following formats:
 
 - Static response:
 ```yaml
 - request:
     # A "request" defines characteristics (method, path, query parameters...)
     # that must be matched in order to return the associated response
+  context:
+    # A "context" (optional) defines particularities about the current mock,
+    # for instance it could help you define a mock that can only be called 3 times
   response:
     # A "response" will be returned as is when the client request matches
     # the "request" declaration 
@@ -14,6 +17,9 @@ A mock always has one of the two following formats:
 - request:
     # A "request" defines characteristics (method, path, query parameters...)
     # that must be matched in order to return the associated response
+  context:
+    # A "context" (optional) defines particularities about the current mock,
+    # for instance it could help you define a mock that can only be called 3 times
   dynamic_response:
     # A "dynamic_response" will be computed from the request made by the client
     # when it matches the "request" declaration
@@ -84,3 +90,5 @@ Dynamic responses are a way to generate a response depending on data from the re
 ## Dynamic responses using Go templates
 
 ## Dynamic responses using Lua scripts
+
+# Format of the `context`
