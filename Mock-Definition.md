@@ -87,6 +87,14 @@ Dynamic responses are a way to generate a response depending on data from the re
 - [Go templates](https://golang.org/pkg/text/template/)
 - [Lua](https://devhints.io/lua) scripts
 
+They have the following format:
+
+```yaml
+dynamic_response:
+  engine: # mandatory string, the engine to use to generate the response
+  script: # mandatory string, the script generating the response
+```
+
 ## Dynamic responses using Go templates
 
 A dynamic response using Go templates must generate a YAML string representing a `response` object. Some parts of the response can be generated dynamically. In Go templates, the [`Request`](https://godoc.org/github.com/Thiht/smocker/types#Request) variable is available, containing the values of the current request. The utility library [Masterminds/sprig](https://masterminds.github.io/sprig/) is also fully available.
