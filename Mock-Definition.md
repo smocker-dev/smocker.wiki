@@ -89,6 +89,45 @@ Dynamic responses are a way to generate a response depending on data from the re
 
 ## Dynamic responses using Go templates
 
+A dynamic response using Go templates must generate a YAML string representing a `response` object. Some parts of the response can be generated dynamically. In Go templates, the [`Request`](https://godoc.org/github.com/Thiht/smocker/types#Request) variable is available, containing the values of the current request. The utility library [Masterminds/sprig](https://masterminds.github.io/sprig/) is also fully available.
+
+The easiest way to write a dynamic response using Go templates is to first write the static response you want:
+
+```yaml
+response:
+  headers:
+    Content-Type: [application/json]
+  body: >
+    {
+      "message": "request path: /foo/bar"
+    }
+```
+
+and to copy it in the `script` field of a `dynamic_response`:
+
+```yaml
+dynamic_response:
+  engine: go_template # mandatory string, indicates that the dynamic response must use the Go template engine
+  script: >           # mandatory string
+    headers:
+      Content-Type: [application/json]
+    body: >
+      {
+        "message": "request path: {{.Request.Path}}"
+      }
+```
+
+We also replaced the static `/foo/bar` with `{{.Request.Path}}` in order to make the generated response dynamic depending on the called path.
+
+Note that the `script` is a string which must be written in YAML.
+
 ## Dynamic responses using Lua scripts
 
 # Format of the `context`
+
+The `context` is optional in a mock. It has the following format:
+
+```yaml
+context:
+  times: 5 # optional number, defines how many times the mock can be called
+```
