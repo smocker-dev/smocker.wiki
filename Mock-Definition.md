@@ -34,11 +34,11 @@ request:
   method: GET    # optional string (HTTP verb), defaults to "GET"
   path: /foo/bar # mandatory
   query_params:  # optional map of string lists
-    limit: [10]
-    offset: [0]
+    limit: 10    # in the case of a single element array, you can omit the array!
+    offset: 0
     filter: [foo, bar]
   headers:       # optional map of string lists
-    Content-Type: [application/json]
+    Content-Type: application/json # in the case of a single element array, you can omit the array!
   body: null     # optional string
 ```
 
@@ -71,7 +71,7 @@ response:
   status: 200 # optional number (HTTP status code), defaults to 200
   delay: 10s  # optional duration (https://golang.org/pkg/time/#ParseDuration), defaults to 0
   headers:    # optional map of string lists
-    Content-Type: [application/json]
+    Content-Type: application/json
   body: >     # optional string
     {
       "data": ["foo", "bar"]
