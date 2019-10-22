@@ -1,0 +1,1 @@
+![smocker](https://raw.githubusercontent.com/Thiht/smocker/master/docs/logo-vertical.png)
